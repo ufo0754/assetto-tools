@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-QMLYK2ZB6G";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_CONFIG.fullName,
     description: SITE_CONFIG.description,
+  },
+  verification: {
+    google: "37F6MqTxP62xytgsuASlofpc-FOKVCiELNDQBNIg1L4",
   },
 };
 
