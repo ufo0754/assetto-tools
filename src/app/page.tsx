@@ -103,7 +103,7 @@ export default function HomePage() {
           Assetto Corsa CSP &amp; Pure FPS Optimizer
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Generate verified Content Manager, Custom Shaders Patch (CSP), and Pure settings tuned for your GPU VRAM, CPU tier, and play mode. Running into{" "}
+          Generate community-tested starting presets for Content Manager, Custom Shaders Patch (CSP), and Pure based on your GPU VRAM, CPU tier, and play mode (not hardware-specific benchmarks—actual FPS depends on your PP filter, track/mod density, and CSP version). Running into{" "}
           <Link href="/crash-troubleshooter" className="font-medium underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Race Cancelled or Pure black sky errors
           </Link>
@@ -179,10 +179,10 @@ export default function HomePage() {
       {/* SSR Plain-HTML Reference Table */}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
-          Verified CSP &amp; Pure Baseline Presets — Quick Reference Table
+          Community-Tested CSP &amp; Pure Starting Presets — Quick Reference Table
         </h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-          Compare community-tested baselines across budget 1080p rigs, mid-range No Hesi servers, and Quest 3 OpenXR VR. For full explanations of every toggle, see our{" "}
+          Compare community-tested starting presets (not hardware-specific benchmarks; real FPS depends on PP filter, track/mod density, and CSP version) across budget 1080p rigs, mid-range No Hesi servers, and Quest 3 OpenXR VR. For full explanations of every toggle, see our{" "}
           <Link href="/csp-fps-settings" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             CSP &amp; Video FPS Settings Guide
           </Link>{" "}

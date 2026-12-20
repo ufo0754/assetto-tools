@@ -104,7 +104,7 @@ const PAGE_FAQS: readonly FaqItem[] = [
   },
   {
     q: "Where can I read official Assetto Corsa EVO announcements and get Content Manager?",
-    a: "Official Kunos announcements for Assetto Corsa and Assetto Corsa EVO are published on the Steam News Hub (App 244210), and Content Manager is distributed via its official site at acstuff.club/app/.",
+    a: "Official Kunos announcements for Assetto Corsa and Assetto Corsa EVO are published on the Steam News Hubs (App 244210 for AC1 and App 3058630 for AC EVO, including the Early Access Launch, Update 0.10 Free Roam, and Update 0.10.2 patch notes), and Content Manager is distributed via its official site at acstuff.club/app/.",
   },
 ];
 
@@ -227,13 +227,33 @@ export default function Csp030VsAcEvoPage() {
         <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
           Following Kunos Simulazioni&apos;s{" "}
           <a
-            href="https://store.steampowered.com/news/app/244210/view/1789039014339855"
+            href="https://store.steampowered.com/news/app/244210/view/626663487688409578"
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2"
             style={{ color: "var(--ap-accent)" }}
           >
-            official Assetto Corsa EVO announcement on Steam
+            Assetto Corsa EVO Early Access Launch announcement
+          </a>{" "}
+          and subsequent Eifel rollout in{" "}
+          <a
+            href="https://store.steampowered.com/news/app/3058630/view/708916237065783446"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+            style={{ color: "var(--ap-accent)" }}
+          >
+            AC EVO Update 0.10 (Free Roam)
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://store.steampowered.com/news/app/3058630/view/435323919973482826"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+            style={{ color: "var(--ap-accent)" }}
+          >
+            Update 0.10.2
           </a>
           , EVO&apos;s Eifel open-world Free Roam brings impressive native driving physics, tire feel, and out-of-the-box FFB without needing dozens of manual patches. Still, early Free Roam updates have clear rough edges—ongoing road-surface polish, occasional junction clipping, rigid AI traffic speed caps, and a young modding ecosystem. Until EVO&apos;s traffic AI and mod tooling mature, original <strong style={{ color: "var(--ap-text)" }}>AC1 + CSP 0.2.11 + Pure + SRP</strong> remains the undisputed king for dense midnight highway weaving, custom car packs, and highly tuned VR performance.
         </p>

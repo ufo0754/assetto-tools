@@ -60,7 +60,9 @@ export const guides = {
     answer:
       "CSP 0.3.0 preview builds add lighting and body deformation upgrades but can introduce VR FPS dips and AI fastlane quirks, making CSP 0.2.11 Stable the safer pick for No Hesi traffic and VR. Meanwhile, Assetto Corsa EVO's Eifel Free Roam offers strong native physics, but original AC1 + CSP + Pure + SRP remains king for dense highway traffic and custom mods.",
     sources: [
-      ["Steam News — AC EVO Announcement", "https://store.steampowered.com/news/app/244210/view/1789039014339855"],
+      ["Steam News — AC EVO Early Access Launch", "https://store.steampowered.com/news/app/244210/view/626663487688409578"],
+      ["Steam News — AC EVO Update 0.10 Free Roam", "https://store.steampowered.com/news/app/3058630/view/708916237065783446"],
+      ["Steam News — AC EVO Update 0.10.2", "https://store.steampowered.com/news/app/3058630/view/435323919973482826"],
       ["Content Manager Official", "https://acstuff.club/app/"],
       ["Steam Store (App 244210)", "https://store.steampowered.com/app/244210/"],
     ] as const,

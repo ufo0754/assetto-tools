@@ -93,7 +93,7 @@ export function FpsGeneratorClient() {
             CSP &amp; Pure FPS Settings Generator
           </h2>
           <p className="text-xs sm:text-sm" style={{ color: "var(--ap-muted)" }}>
-            Pick your GPU VRAM, CPU tier, session type, and target FPS to generate an exact Content Manager + CSP + Pure preset.
+            Pick your GPU VRAM, CPU tier, session type, and target FPS to generate a community-tested starting preset for Content Manager + CSP + Pure.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -248,7 +248,7 @@ export function FpsGeneratorClient() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--ap-border)" }}>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
-              Recommended Preset
+              Community-Tested Starting Preset
             </p>
             <h3 className="text-base font-bold sm:text-lg" style={{ color: "var(--ap-text)" }}>
               {preset.headline}
@@ -344,6 +344,17 @@ export function FpsGeneratorClient() {
             </li>
           ))}
         </ul>
+
+        <p
+          className="rounded-lg border px-3 py-2 text-xs leading-relaxed"
+          style={{
+            backgroundColor: "var(--ap-surface)",
+            borderColor: "var(--ap-border)",
+            color: "var(--ap-muted)",
+          }}
+        >
+          <strong style={{ color: "var(--ap-text)" }}>Baseline note:</strong> Outputs are community-tested starting presets, not hardware-specific benchmarks. Actual FPS depends on your PP filter, track/mod and AI traffic density, and installed CSP version.
+        </p>
       </div>
     </section>
   );
