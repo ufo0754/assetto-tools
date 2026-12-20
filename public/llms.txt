@@ -1,0 +1,22 @@
+# Assetto Corsa Tools
+
+> Unofficial fan-made companion tool & database for Assetto Corsa (Steam App 244210). Not affiliated with or endorsed by Kunos Simulazioni or 505 Games. Covers Content Manager, Custom Shaders Patch (CSP), Pure weather & PP filters, No Hesi & Shutoko Revival Project (SRP) FPS optimization, VR OpenXR setup, crash troubleshooting, and wheelbase FFB presets.
+
+## Tools and guides
+
+- [Assetto Corsa CSP & Pure FPS Settings Generator](https://www.assettocorsatools.com/): Interactive FPS optimizer that outputs exact CSP Extra FX, Far Plane, Shadow Resolution, Reflections, MSAA, Pure cloud/rain, and VR OpenXR settings based on your GPU VRAM, CPU tier, play mode, and target FPS.
+- [Content Manager & CSP Crash Troubleshooter](https://www.assettocorsatools.com/crash-troubleshooter): Interactive step-by-step diagnostic tool for Race Cancelled errors, Pure black sky bugs, No Hesi missing car/checksum errors, VR OpenXR launch crashes, CSP version mismatches, and traffic micro-stutter.
+- [CSP & Video Settings FPS Guide](https://www.assettocorsatools.com/csp-fps-settings): Complete breakdown of Extra FX GPU cost, Far Plane draw-call reduction, Shadow & Reflection resolutions, Mirror settings, and MSAA vs. FXAA trade-offs.
+- [No Hesi & Shutoko (SRP) FPS Fix](https://www.assettocorsatools.com/no-hesi-shutoko-fps): Dedicated optimization guide for dense online highway traffic servers, covering CPU bottleneck mitigation, Far Plane clamping, night headlight/rain tuning, and server stutter fixes.
+- [VR OpenXR & OpenComposite Guide](https://www.assettocorsatools.com/vr-openxr-guide): Step-by-step VR performance setup using OpenComposite + VDXR (Virtual Desktop / Quest Link) and OpenXR Toolkit foveated rendering to bypass SteamVR overhead on Quest 3 and Reverb G2.
+- [Pure Config & PP Filters Guide](https://www.assettocorsatools.com/pure-pp-filters): Pure Weather FX tuning, migrating away from legacy Sol, disabling heavy ReShade overlays, and choosing performance-friendly Post-Processing filters.
+- [Wheelbase FFB Settings Reference](https://www.assettocorsatools.com/ffb-wheel-presets): Quick baseline Force Feedback reference for Logitech G29/G920/G923 (LUT setup), Thrustmaster T300RS, Moza R5/R9, and Fanatec CSL DD with CSP Alternative/Extended FFB.
+- [Essential Mods & Install Order](https://www.assettocorsatools.com/essential-mods): Clean 2026 install sequence for Content Manager, Custom Shaders Patch (Public vs. Preview), Pure, Shutoko Revival Project (SRP), Sol removal, and safe sourcing via Overtake.gg.
+
+## Sources and corrections
+
+- [About Assetto Corsa Tools](https://www.assettocorsatools.com/about)
+- [Report a correction](https://www.assettocorsatools.com/contact)
+- [Assetto Corsa on Steam](https://store.steampowered.com/app/244210/)
+- [Content Manager Official](https://acstuff.club/app/)
+- [Overtake.gg](https://www.overtake.gg/)
