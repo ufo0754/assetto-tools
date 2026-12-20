@@ -127,6 +127,23 @@ export default function NoHesiShutokoFpsPage() {
         </p>
       </section>
 
+      <section
+        className="space-y-2 rounded-2xl border p-5"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+      >
+        <h2 className="text-base font-semibold" style={{ color: "var(--ap-text)" }}>
+          CSP Version Tip: Stick to CSP 0.2.11 Stable for Dense Traffic
+        </h2>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          If you recently updated to a CSP 0.3.0 preview build and noticed new AI traffic physics quirks or heavier highway stutter, rolling back to{" "}
+          <strong style={{ color: "var(--ap-text)" }}>CSP 0.2.11 Stable</strong> in Content Manager restores consistent frame pacing. Read our full{" "}
+          <Link href="/csp-030-vs-ac-evo" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            CSP 0.3.0 vs 0.2.11 Stable &amp; AC EVO comparison
+          </Link>{" "}
+          for rollback steps.
+        </p>
+      </section>
+
       <GuideContext path="/no-hesi-shutoko-fps" />
       <GuideFaq items={TRAFFIC_FAQS} />
     </div>

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/pure-pp-filters`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/ffb-wheel-presets`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/essential-mods`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.85 },
+    { url: `${base}/csp-030-vs-ac-evo`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/about`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.3 },

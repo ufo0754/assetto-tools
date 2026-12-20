@@ -62,6 +62,11 @@ const QUICK_HUB = [
     title: "Wheelbase FFB Presets",
     desc: "G29/G923 LUT, T300RS, Moza R5/R9, and Fanatec CSL DD baselines.",
   },
+  {
+    href: "/csp-030-vs-ac-evo",
+    title: "CSP 0.3.0 vs 0.2.11 & AC EVO",
+    desc: "Why 0.2.11 Stable wins for VR/No Hesi, rollback steps, and AC EVO Free Roam vs AC1.",
+  },
 ];
 
 export default function HomePage() {

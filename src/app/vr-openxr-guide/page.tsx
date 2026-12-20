@@ -142,6 +142,23 @@ export default function VrOpenxrGuidePage() {
         </p>
       </section>
 
+      <section
+        className="space-y-2 rounded-2xl border p-5"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+      >
+        <h2 className="text-base font-semibold" style={{ color: "var(--ap-text)" }}>
+          VR Stability Recommendation: Use CSP 0.2.11 Stable Over 0.3.0 Preview
+        </h2>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          CSP 0.3.0 preview builds can introduce VR FPS dips and reprojection spikes compared to{" "}
+          <strong style={{ color: "var(--ap-text)" }}>CSP 0.2.11 Stable</strong>. When chasing locked 72–90 Hz OpenXR frametimes, stay on 0.2.11 Stable—see our{" "}
+          <Link href="/csp-030-vs-ac-evo" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            CSP 0.3.0 vs 0.2.11 Stable guide
+          </Link>{" "}
+          for exact Content Manager rollback instructions.
+        </p>
+      </section>
+
       <GuideContext path="/vr-openxr-guide" />
       <GuideFaq items={VR_FAQS} />
     </div>

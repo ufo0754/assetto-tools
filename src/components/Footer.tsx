@@ -22,6 +22,9 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
+            <Link href="/csp-030-vs-ac-evo" className="hover:underline">
+              CSP 0.3.0 vs AC EVO
+            </Link>
             <Link href="/about" className="hover:underline">
               About
             </Link>

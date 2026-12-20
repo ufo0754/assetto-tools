@@ -55,4 +55,14 @@ export const guides = {
       "Install Assetto Corsa mods in a clean sequence: launch vanilla AC once, install Content Manager, add Custom Shaders Patch (Public or Preview for RainFX), uninstall legacy Sol if present, install Pure manually, and download verified tracks and cars from Overtake.gg.",
     sources: OFFICIAL_SOURCES,
   },
+  "/csp-030-vs-ac-evo": {
+    label: "CSP 0.3.0 vs 0.2.11 Stable & AC EVO Free Roam",
+    answer:
+      "CSP 0.3.0 preview builds add lighting and body deformation upgrades but can introduce VR FPS dips and AI fastlane quirks, making CSP 0.2.11 Stable the safer pick for No Hesi traffic and VR. Meanwhile, Assetto Corsa EVO's Eifel Free Roam offers strong native physics, but original AC1 + CSP + Pure + SRP remains king for dense highway traffic and custom mods.",
+    sources: [
+      ["Steam News — AC EVO Announcement", "https://store.steampowered.com/news/app/244210/view/1789039014339855"],
+      ["Content Manager Official", "https://acstuff.club/app/"],
+      ["Steam Store (App 244210)", "https://store.steampowered.com/app/244210/"],
+    ] as const,
+  },
 } as const;

@@ -12,6 +12,7 @@
 - [Pure Config & PP Filters Guide](https://www.assettocorsatools.com/pure-pp-filters): Pure Weather FX tuning, migrating away from legacy Sol, disabling heavy ReShade overlays, and choosing performance-friendly Post-Processing filters.
 - [Wheelbase FFB Settings Reference](https://www.assettocorsatools.com/ffb-wheel-presets): Quick baseline Force Feedback reference for Logitech G29/G920/G923 (LUT setup), Thrustmaster T300RS, Moza R5/R9, and Fanatec CSL DD with CSP Alternative/Extended FFB.
 - [Essential Mods & Install Order](https://www.assettocorsatools.com/essential-mods): Clean 2026 install sequence for Content Manager, Custom Shaders Patch (Public vs. Preview), Pure, Shutoko Revival Project (SRP), Sol removal, and safe sourcing via Overtake.gg.
+- [CSP 0.3.0 vs 0.2.11 Stable & AC EVO Free Roam](https://www.assettocorsatools.com/csp-030-vs-ac-evo): Side-by-side comparison of CSP 0.3.0 Preview vs. CSP 0.2.11 Stable (including Content Manager rollback steps for VR and No Hesi stability) plus Assetto Corsa EVO Eifel Free Roam vs. original AC1 + Shutoko / No Hesi.
 
 ## Sources and corrections
 
