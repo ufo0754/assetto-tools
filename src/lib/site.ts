@@ -15,10 +15,6 @@ export const SITE_CONFIG = {
   steamAppId: "244210",
   indexNowKey: "f9a1c6e38d2b4705a3e8f1c96b4d2078",
   sisterSites: [
-    { name: "Dirt Town DB", url: "https://www.dirttowndb.com" },
-    { name: "Defilade DB", url: "https://www.defiladedb.com" },
-    { name: "Ready or Not DB", url: "https://www.readyornotdb.com" },
-    { name: "DataCenter Tycoon DB", url: "https://www.datacentertycoondb.com" },
-    { name: "Abyssal Lapidary DB", url: "https://www.abyssallapidarydb.com" },
+    { name: "BeamNG Tools", url: "https://www.beamngtools.com" },
   ],
 } as const;
