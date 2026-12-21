@@ -1,4 +1,4 @@
-export const reviewedOn = "2026-12-20";
+export const reviewedOn = "2026-12-21";
 
 const OFFICIAL_SOURCES = [
   ["Steam Store (App 244210)", "https://store.steampowered.com/app/244210/"],
@@ -28,7 +28,7 @@ export const guides = {
   "/no-hesi-shutoko-fps": {
     label: "No Hesi & Shutoko (SRP) FPS Fix",
     answer:
-      "Dense online traffic servers like No Hesi and Shutoko Revival Project hammer single-thread CPU draw calls and VRAM. Lower Far Plane to 8,000–10,000m, turn off Extra FX, trim mirror resolution to 256x1024, and reduce Pure rain and cloud density at night.",
+      "Dense online traffic servers like No Hesi and Shutoko Revival Project hammer single-thread CPU draw calls and VRAM. Lower Far Plane to 8,000–10,000m, turn off Extra FX, trim mirror resolution to 256x1024, reduce Pure rain and cloud density at night, and follow our clean install checklist (Ultimate Edition, CSP, Sol removal before Pure, SRP 0.9.3+, and No Hesi Discord verification).",
     sources: OFFICIAL_SOURCES,
   },
   "/vr-openxr-guide": {
@@ -58,7 +58,7 @@ export const guides = {
   "/csp-030-vs-ac-evo": {
     label: "CSP 0.3.0 vs 0.2.11 Stable & AC EVO Free Roam",
     answer:
-      "CSP 0.3.0 preview builds add lighting and body deformation upgrades but can introduce VR FPS dips and AI fastlane quirks, making CSP 0.2.11 Stable the safer pick for No Hesi traffic and VR. Meanwhile, Assetto Corsa EVO's Eifel Free Roam offers strong native physics, but original AC1 + CSP + Pure + SRP remains king for dense highway traffic and custom mods.",
+      "CSP 0.3.0 preview builds add lighting and body deformation upgrades but can introduce VR FPS dips and AI fastlane quirks, making CSP 0.2.11 Stable the safer pick for No Hesi traffic and VR. Meanwhile, Assetto Corsa EVO's Eifel Free Roam offers strong native physics (apply our AC EVO 0.10 FPS & stutter fixes on 500-player servers), but original AC1 + CSP + Pure + SRP remains king for dense highway traffic and custom mods.",
     sources: [
       ["Steam News — AC EVO Early Access Launch", "https://store.steampowered.com/news/app/244210/view/626663487688409578"],
       ["Steam News — AC EVO Update 0.10 Free Roam", "https://store.steampowered.com/news/app/3058630/view/708916237065783446"],

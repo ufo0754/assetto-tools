@@ -43,6 +43,34 @@ const TRAFFIC_CHECKLIST = [
   },
 ];
 
+const CLEAN_INSTALL_CHECKLIST = [
+  {
+    step: "1. Assetto Corsa Ultimate Edition",
+    detail:
+      "Start with Assetto Corsa Ultimate Edition—all official Kunos DLCs are required to join most public No Hesi and Shutoko traffic servers without checksum or missing-car errors.",
+  },
+  {
+    step: "2. Content Manager + Recommended CSP",
+    detail:
+      "Install Content Manager and drag the recommended Custom Shaders Patch (CSP) .zip archive directly into the CM window to install cleanly.",
+  },
+  {
+    step: "3. Cleanly Uninstall Legacy Sol Before Pure",
+    detail:
+      "If legacy Sol is installed, completely uninstall Sol first before installing Pure so conflicting weather scripts do not trigger black skies or frame drops.",
+  },
+  {
+    step: "4. Install Shutoko Revival Project (SRP 0.9.3+)",
+    detail:
+      "Drag the Shutoko Revival Project (SRP 0.9.3+) archive directly into Content Manager and click Install from the top-right menu.",
+  },
+  {
+    step: "5. No Hesi Discord Verification & Missing Content",
+    detail:
+      "Join the No Hesi Discord (your Discord account must be at least 24 hours old for verification), then use CM's \"Install Missing Content\" prompt when joining servers from nohesi.gg/servers.",
+  },
+];
+
 const TRAFFIC_FAQS: readonly FaqItem[] = [
   {
     q: "Why does my RTX 4070 / 4080 still drop below 60 FPS on No Hesi servers?",
@@ -91,6 +119,31 @@ export default function NoHesiShutokoFpsPage() {
         </h2>
         <div className="grid gap-3 md:grid-cols-2">
           {TRAFFIC_CHECKLIST.map((item) => (
+            <div
+              key={item.step}
+              className="space-y-1.5 rounded-2xl border p-4"
+              style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+            >
+              <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>
+                {item.step}
+              </h3>
+              <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+          No Hesi &amp; Shutoko Clean Install Checklist
+        </h2>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Setting up a fresh traffic build or fixing persistent missing-car errors? Follow this exact sequence to avoid conflicts between legacy weather scripts, outdated maps, and server car packs.
+        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {CLEAN_INSTALL_CHECKLIST.map((item) => (
             <div
               key={item.step}
               className="space-y-1.5 rounded-2xl border p-4"

@@ -89,6 +89,24 @@ const EVO_VS_AC1_ROWS = [
   },
 ];
 
+const EVO_FREE_ROAM_FIXES = [
+  {
+    step: "1. Set Nvidia App DLSS Override to \"Use game settings\"",
+    detail:
+      "Open the Nvidia App and change the DLSS override for Assetto Corsa EVO to \"Use game settings\". Forced driver-level overrides can trigger frame-pacing spikes and visual artifacts in Free Roam builds.",
+  },
+  {
+    step: "2. Toggle In-Game DLSS / FSR Off & Back On",
+    detail:
+      "If you see dashboard ghosting, smeared gauges, or shimmering foliage after loading into a session, toggle in-game DLSS or FSR off and back on once to reset the upscaler history buffer.",
+  },
+  {
+    step: "3. Lower Vegetation, Object Detail & Grass Density",
+    detail:
+      "On 500-player public Free Roam servers around the Eifel region, drop vegetation render distance, object detail, and grass density first to cut CPU draw-call load and eliminate heavy stutter.",
+  },
+];
+
 const PAGE_FAQS: readonly FaqItem[] = [
   {
     q: "Should I upgrade to CSP 0.3.0 Preview or stay on CSP 0.2.11 Stable?",
@@ -283,6 +301,32 @@ export default function Csp030VsAcEvoPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* Section 4: AC EVO 0.10 Free Roam FPS & Stutter Fixes */}
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+          AC EVO 0.10 Free Roam FPS &amp; Stutter Fixes
+        </h2>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          If you are testing Assetto Corsa EVO&apos;s Eifel open world on crowded public servers, apply these three quick tweaks before diving into deeper graphics settings:
+        </p>
+        <div className="grid gap-3 md:grid-cols-3">
+          {EVO_FREE_ROAM_FIXES.map((item) => (
+            <div
+              key={item.step}
+              className="space-y-1.5 rounded-2xl border p-4"
+              style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+            >
+              <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>
+                {item.step}
+              </h3>
+              <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+                {item.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
