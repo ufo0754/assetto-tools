@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Gauge, Wrench } from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SITE_CONFIG } from "@/lib/site";
 import { REFERENCE_PRESETS } from "@/lib/ac-data";
@@ -82,7 +82,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="station mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -91,26 +91,12 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="space-y-4">
-        <div
-          className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider"
-          style={{ color: "var(--ap-gold)" }}
-        >
-          <Gauge className="h-4 w-4" />
-          <span>Content Manager · CSP · Pure · No Hesi &amp; VR OpenXR</span>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--ap-text)" }}>
-          Assetto Corsa CSP &amp; Pure FPS Optimizer
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Generate community-tested starting presets for Content Manager, Custom Shaders Patch (CSP), and Pure based on your GPU VRAM, CPU tier, and play mode (not hardware-specific benchmarks—actual FPS depends on your PP filter, track/mod density, and CSP version). Running into{" "}
-          <Link href="/crash-troubleshooter" className="font-medium underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
-            Race Cancelled or Pure black sky errors
-          </Link>
-          ? Jump straight to our interactive crash fixer.
-        </p>
-
-        {/* Quick Action Strip */}
+      <section className="mission">
+        <strong>Pit wall</strong>
+        <h1>Assetto Corsa CSP &amp; Pure FPS Optimizer</h1>
+        <p>Tune a starting preset and log your own FPS.</p>
+      </section>
+      {/* Quick Action Strip */}
         <div className="flex flex-wrap gap-2.5 pt-1">
           <Link
             href="/crash-troubleshooter"
@@ -144,7 +130,7 @@ export default function HomePage() {
             VR OpenXR Setup
           </Link>
         </div>
-      </section>
+
 
       {/* Interactive FPS Generator */}
       <FpsGeneratorClient />

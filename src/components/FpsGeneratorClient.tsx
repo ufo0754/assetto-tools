@@ -50,11 +50,56 @@ export function FpsGeneratorClient() {
     }
   }, [gpu, cpu, mode, targetFps]);
 
-  const preset = generateFpsPreset(gpu, cpu, mode, targetFps);
+  const [priority, setPriority] = useState("Balanced");
+  const base = generateFpsPreset(gpu, cpu, mode, targetFps);
+  const preset = {
+    ...base,
+    ...(priority === "Performance"
+      ? {
+          shadows: "1024 x 1024",
+          reflections: "512 x 512 · Static (0 faces/frame)",
+          extraFx: "OFF",
+          extraFxDetail: "Keep heavy effects off while testing frame time.",
+        }
+      : priority === "Quality"
+        ? {
+            shadows: "2048 x 2048 (try 4096 on dry tracks)",
+            reflections: "1024 x 1024 · 2 faces/frame",
+          }
+        : {}),
+  };
+  const values = {
+    "Extra FX": preset.extraFx,
+    Shadows: preset.shadows,
+    Reflections: preset.reflections,
+    Mirrors: preset.mirrors,
+    "Anti-aliasing": preset.antiAliasing,
+    "Far plane": preset.farPlane,
+    Weather: preset.pureCloudsRain,
+    Display: preset.vrPipeline,
+  };
+  const [onlyDiff, setOnlyDiff] = useState(true);
+  const [manual, setManual] = useState("");
+  const [test, setTest] = useState({ track: "", cars: "", csp: "", fps: "" });
+  const current = { gpu, cpu, mode, targetFps, priority, values, test };
+  const [saved, setSaved] = useState<typeof current | null>(null);
+  const diff = (Object.keys(values) as (keyof typeof values)[]).filter(
+    (key) => !onlyDiff || values[key] !== saved?.values[key],
+  );
+  const comparable =
+    saved &&
+    test.track.trim() &&
+    test.cars &&
+    test.csp.trim() &&
+    test.track === saved.test.track &&
+    test.cars === saved.test.cars &&
+    test.csp === saved.test.csp &&
+    +test.fps > 0 &&
+    +saved.test.fps > 0;
 
   const handleCopy = async () => {
     const summary = [
-      `Assetto Corsa CSP & Pure FPS Preset (${preset.headline})`,
+      `Assetto Corsa CSP & Pure FPS Preset (${preset.headline} · ${priority} · ${gpu} / ${cpu})`,
       `- Extra FX: ${preset.extraFx} — ${preset.extraFxDetail}`,
       `- CSP Far Plane: ${preset.farPlane}`,
       `- Shadow Resolution: ${preset.shadows}`,
@@ -70,7 +115,7 @@ export function FpsGeneratorClient() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // ignore clipboard errors
+      setManual(summary);
     }
   };
 
@@ -79,7 +124,14 @@ export function FpsGeneratorClient() {
     setCpu("mid");
     setMode("no-hesi-srp");
     setTargetFps("90");
+    setPriority("Balanced");
+    setManual("");
   };
+
+  useEffect(() => {
+    setManual("");
+    setCopied(false);
+  }, [gpu, cpu, mode, targetFps, priority]);
 
   return (
     <section
@@ -87,13 +139,116 @@ export function FpsGeneratorClient() {
       className="space-y-6 rounded-2xl border p-4 sm:p-6"
       style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
     >
+      <div className="readout" aria-live="polite">
+        <div>
+          FPS target<b>{targetFps}</b>
+        </div>
+        <div>
+          Extra FX<b>{preset.extraFx.split(" ")[0]}</b>
+        </div>
+        <div>
+          Shadows<b>{preset.shadows.split(" ")[0]} px</b>
+        </div>
+      </div>
+      <div className="bench">
+        {["Performance", "Balanced", "Quality"].map((v) => (
+          <button type="button" key={v} aria-pressed={priority === v} onClick={() => setPriority(v)}>
+            {v}
+          </button>
+        ))}
+        <p>
+          {priority === "Balanced"
+            ? "Hardware-based starting settings."
+            : priority === "Quality"
+              ? "Try higher reflection detail. Check frame time, especially in VR."
+              : "Static reflections and lower shadows for a lighter load."}{" "}
+          Target FPS is a goal, not a benchmark.
+        </p>
+        <details>
+          <summary>Compare setups &amp; log a replay</summary>
+          <p>Use the same hardware, replay, weather and camera. Session only. Save A before adjusting B.</p>
+          <div className="pairs">
+            {(["track", "cars", "csp", "fps"] as const).map((k, i) => (
+              <label key={k}>
+                {["Track", "Grid size", "CSP version", "Measured FPS"][i]}
+                <input
+                  type={i % 2 ? "number" : "text"}
+                  min={0}
+                  maxLength={60}
+                  value={test[k]}
+                  onChange={(e) => setTest({ ...test, [k]: e.target.value })}
+                />
+              </label>
+            ))}
+          </div>
+          <button
+            onClick={() => {
+              setSaved(current);
+              setTest({ ...test, fps: "" });
+            }}
+          >
+            Save as A
+          </button>
+          {saved && (
+            <>
+              <button
+                onClick={() => {
+                  setGpu(saved.gpu);
+                  setCpu(saved.cpu);
+                  setMode(saved.mode);
+                  setTargetFps(saved.targetFps);
+                  setPriority(saved.priority);
+                  setTest(saved.test);
+                }}
+              >
+                Restore A
+              </button>
+              <button aria-pressed={onlyDiff} onClick={() => setOnlyDiff(!onlyDiff)}>
+                Changes only
+              </button>
+              <p>
+                A · {saved.priority} · {saved.mode} · {saved.targetFps} target · {saved.test.track}{" "}
+                {saved.test.cars} {saved.test.csp} · {saved.test.fps || "—"} FPS
+              </p>
+              <p>
+                B · {priority} · {mode} · {targetFps} target · {test.fps || "—"} FPS
+              </p>
+              {comparable ? (
+                <b>Measured B − A · {(+test.fps - Number(saved?.test.fps)).toFixed(1)} FPS</b>
+              ) : (
+                <p>Match track, grid and CSP and enter both readings for a delta.</p>
+              )}
+              {!diff.length && <p>No setting changes</p>}
+              {diff.map((k) => (
+                <div key={k} className="border-t py-2">
+                  <b>{k}</b>
+                  <div className="pairs">
+                    <span>A · {saved.values[k]}</span>
+                    <span>B · {values[k]}</span>
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
+        </details>
+        {manual && (
+          <textarea
+            aria-label="Copy preset manually"
+            readOnly
+            value={manual}
+            className="w-full"
+            onFocus={(e) => e.target.select()}
+          />
+        )}
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <h2 className="text-lg font-semibold sm:text-xl" style={{ color: "var(--ap-text)" }}>
             CSP &amp; Pure FPS Settings Generator
           </h2>
           <p className="text-xs sm:text-sm" style={{ color: "var(--ap-muted)" }}>
-            Pick your GPU VRAM, CPU tier, session type, and target FPS to generate a community-tested starting preset for Content Manager + CSP + Pure.
+            Pick your GPU VRAM, CPU tier, session type, and target FPS to generate a community-tested starting
+            preset for Content Manager + CSP + Pure.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -126,7 +281,10 @@ export function FpsGeneratorClient() {
       <div className="grid gap-5 md:grid-cols-2">
         {/* GPU */}
         <div className="space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
+          <div
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"
+            style={{ color: "var(--ap-gold)" }}
+          >
             <Monitor className="h-3.5 w-3.5" />
             <span>1. GPU Tier &amp; VRAM</span>
           </div>
@@ -156,7 +314,10 @@ export function FpsGeneratorClient() {
         {/* CPU + Mode + Target FPS */}
         <div className="space-y-4">
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
+            <div
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"
+              style={{ color: "var(--ap-gold)" }}
+            >
               <Cpu className="h-3.5 w-3.5" />
               <span>2. CPU Tier</span>
             </div>
@@ -184,7 +345,10 @@ export function FpsGeneratorClient() {
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
+            <div
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"
+              style={{ color: "var(--ap-gold)" }}
+            >
               <Gauge className="h-3.5 w-3.5" />
               <span>3. Play Mode</span>
             </div>
@@ -212,7 +376,10 @@ export function FpsGeneratorClient() {
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
+            <div
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"
+              style={{ color: "var(--ap-gold)" }}
+            >
               <Sparkles className="h-3.5 w-3.5" />
               <span>4. Target FPS / Refresh</span>
             </div>
@@ -245,7 +412,10 @@ export function FpsGeneratorClient() {
         className="space-y-4 rounded-xl border p-4"
         style={{ backgroundColor: "var(--ap-recessed)", borderColor: "var(--ap-border)" }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--ap-border)" }}>
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b pb-3"
+          style={{ borderColor: "var(--ap-border)" }}
+        >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
               Community-Tested Starting Preset
@@ -258,7 +428,7 @@ export function FpsGeneratorClient() {
             className="rounded-full px-3 py-1 text-xs font-semibold"
             style={{ backgroundColor: "rgba(220, 38, 38, 0.16)", color: "var(--ap-accent)" }}
           >
-            {preset.expectedGain}
+            {priority} · verify in replay
           </span>
         </div>
 
@@ -267,8 +437,14 @@ export function FpsGeneratorClient() {
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border p-3" style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}>
-            <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <div
+            className="rounded-xl border p-3"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-muted)" }}
+            >
               CSP Extra FX
             </div>
             <div className="mt-1 text-sm font-bold" style={{ color: "var(--ap-accent)" }}>
@@ -279,8 +455,14 @@ export function FpsGeneratorClient() {
             </p>
           </div>
 
-          <div className="rounded-xl border p-3" style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}>
-            <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <div
+            className="rounded-xl border p-3"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-muted)" }}
+            >
               CSP Far Plane
             </div>
             <div className="mt-1 text-sm font-bold" style={{ color: "var(--ap-gold)" }}>
@@ -291,8 +473,14 @@ export function FpsGeneratorClient() {
             </p>
           </div>
 
-          <div className="rounded-xl border p-3" style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}>
-            <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <div
+            className="rounded-xl border p-3"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-muted)" }}
+            >
               Shadows &amp; Reflections
             </div>
             <div className="mt-1 text-sm font-bold" style={{ color: "var(--ap-text)" }}>
@@ -303,8 +491,14 @@ export function FpsGeneratorClient() {
             </p>
           </div>
 
-          <div className="rounded-xl border p-3" style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}>
-            <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <div
+            className="rounded-xl border p-3"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-muted)" }}
+            >
               Mirrors &amp; Anti-Aliasing
             </div>
             <div className="mt-1 text-sm font-bold" style={{ color: "var(--ap-text)" }}>
@@ -317,8 +511,14 @@ export function FpsGeneratorClient() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-2">
-          <div className="rounded-xl border p-3" style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}>
-            <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <div
+            className="rounded-xl border p-3"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-muted)" }}
+            >
               Pure Clouds, Rain &amp; Post-Processing
             </div>
             <p className="mt-1 text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-text)" }}>
@@ -326,8 +526,14 @@ export function FpsGeneratorClient() {
             </p>
           </div>
 
-          <div className="rounded-xl border p-3" style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}>
-            <div className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <div
+            className="rounded-xl border p-3"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-muted)" }}
+            >
               VR OpenXR / Display Pipeline
             </div>
             <p className="mt-1 text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-text)" }}>
@@ -339,7 +545,10 @@ export function FpsGeneratorClient() {
         <ul className="space-y-1.5 pt-1 text-xs" style={{ color: "var(--ap-muted)" }}>
           {preset.quickTips.map((tip) => (
             <li key={tip} className="flex items-start gap-2">
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--ap-gold)" }} />
+              <span
+                className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: "var(--ap-gold)" }}
+              />
               <span>{tip}</span>
             </li>
           ))}
@@ -353,7 +562,9 @@ export function FpsGeneratorClient() {
             color: "var(--ap-muted)",
           }}
         >
-          <strong style={{ color: "var(--ap-text)" }}>Baseline note:</strong> Outputs are community-tested starting presets, not hardware-specific benchmarks. Actual FPS depends on your PP filter, track/mod and AI traffic density, and installed CSP version.
+          <strong style={{ color: "var(--ap-text)" }}>Baseline note:</strong> Outputs are community-tested
+          starting presets, not hardware-specific benchmarks. Actual FPS depends on your PP filter, track/mod
+          and AI traffic density, and installed CSP version.
         </p>
       </div>
     </section>
