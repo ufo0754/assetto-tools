@@ -108,6 +108,44 @@ export default function PurePpFiltersPage() {
         </p>
       </section>
 
+      {/* Pure vs Free Sol & Community PP Filters */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold" style={{ color: "var(--ap-text)" }}>
+          Pure vs. Free Sol &amp; Popular Community PP Filters
+        </h2>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          <strong style={{ color: "var(--ap-text)" }}>Pure vs. Sol:</strong> Pure (paid via creator&apos;s Patreon) is the most advanced dynamic weather and lighting engine, while free legacy <strong>Sol</strong> can still deliver roughly 90–95% of crisp daytime visuals on mid-range setups if paired with tuned CSP settings. Never install both simultaneously.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: "var(--ap-border)" }}>
+          <table className="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr style={{ backgroundColor: "var(--ap-surface)", borderBottom: "1px solid var(--ap-border)" }}>
+                <th className="px-3.5 py-2.5 font-semibold">PP Filter (Community Favorite)</th>
+                <th className="px-3.5 py-2.5 font-semibold">Look &amp; Lighting Style</th>
+                <th className="px-3.5 py-2.5 font-semibold">Performance Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { name: "C13 Aegis", style: "Realistic neutral balancing & clean glare", note: "Widely praised for natural daytime and night highway lighting on Pure." },
+                { name: "Exilitay / Exilitay Lite", style: "Balanced realism & clarity", note: "Lite variant is a top mid-range GPU pick for online traffic lobbies." },
+                { name: "Improved Visuals Pure CS", style: "Crisp contrast & vivid sky tones", note: "Check Pure Gamma vs. LCS match to prevent blown-out highlights." },
+                { name: "GarryReal", style: "Photorealistic cinematic grading", note: "Disable heavy Extra FX/DOF passes if chasing locked 60–75 FPS on No Hesi." },
+              ].map((row) => (
+                <tr key={row.name} style={{ borderBottom: "1px solid var(--ap-border)" }}>
+                  <td className="px-3.5 py-2.5 font-semibold" style={{ color: "var(--ap-text)" }}>{row.name}</td>
+                  <td className="px-3.5 py-2.5" style={{ color: "var(--ap-muted)" }}>{row.style}</td>
+                  <td className="px-3.5 py-2.5" style={{ color: "var(--ap-muted)" }}>{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          <strong>Mid-Range GPU / No Hesi Tip:</strong> Community benchmarks recommend setting Shadows to <code>1024×1024</code>, trimming Extra FX, and skipping external ReShade layers to protect stable 60–75 FPS without added input lag.
+        </p>
+      </section>
+
       <GuideContext path="/pure-pp-filters" />
       <GuideFaq items={PURE_FAQS} />
     </div>

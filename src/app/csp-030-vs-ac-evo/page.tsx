@@ -328,6 +328,13 @@ export default function Csp030VsAcEvoPage() {
             </div>
           ))}
         </div>
+        <div
+          className="rounded-2xl border p-4 text-xs leading-relaxed sm:text-sm"
+          style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)", color: "var(--ap-muted)" }}
+        >
+          <strong style={{ color: "var(--ap-text)" }}>Update 0.10 – 0.10.2 Content Snapshot:</strong>{" "}
+          Eifel Free Roam launched with open-world cruising, sprint races, and time attacks plus new vehicles including the <strong>Ferrari Purosangue</strong>, <strong>Lamborghini Temerario</strong>, <strong>Mercedes-AMG A 45 S, G 63 &amp; GT 63</strong>, and <strong>Morgan Super 3</strong>. Follow-up updates 0.10.1 and 0.10.2 added official <strong>Free Roam Mega Servers</strong> supporting up to <strong>500 players</strong> with live world map feeds.
+        </div>
       </section>
 
       <GuideContext path="/csp-030-vs-ac-evo" />
