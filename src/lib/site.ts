@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     "Optimize Assetto Corsa FPS with our interactive CSP & Pure settings generator, Content Manager crash troubleshooter, No Hesi & Shutoko traffic fixes, VR OpenXR guide, and wheelbase FFB presets.",
   email: "hello@assettocorsatools.com",
   themeKey: "ac_theme",
-  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "",
+  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID || "zxmgcm5egk",
   sameAs: (process.env.NEXT_PUBLIC_SAME_AS ?? "")
     .split(",")
     .map((u) => u.trim())

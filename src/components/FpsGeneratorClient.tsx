@@ -1,5 +1,7 @@
 "use client";
 
+import { trackGoal } from "./AnalyticsEvents";
+
 import { useEffect, useState } from "react";
 import { Check, Copy, Cpu, Gauge, Monitor, RotateCcw, Sparkles } from "lucide-react";
 import {
@@ -112,6 +114,7 @@ export function FpsGeneratorClient() {
     ].join("\n");
     try {
       await navigator.clipboard.writeText(summary);
+      trackGoal("preset_copied");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -152,7 +155,7 @@ export function FpsGeneratorClient() {
       </div>
       <div className="bench">
         {["Performance", "Balanced", "Quality"].map((v) => (
-          <button type="button" key={v} aria-pressed={priority === v} onClick={() => setPriority(v)}>
+          <button type="button" key={v} aria-pressed={priority === v} data-track="priority" onClick={() => setPriority(v)}>
             {v}
           </button>
         ))}
@@ -175,14 +178,14 @@ export function FpsGeneratorClient() {
                   type={i % 2 ? "number" : "text"}
                   min={0}
                   maxLength={60}
-                  value={test[k]}
-                  onChange={(e) => setTest({ ...test, [k]: e.target.value })}
+                  data-clarity-mask="true" value={test[k]}
+                  data-track="replay_test" onChange={(e) => setTest({ ...test, [k]: e.target.value })}
                 />
               </label>
             ))}
           </div>
           <button
-            onClick={() => {
+            data-track="save_settings" onClick={() => {
               setSaved(current);
               setTest({ ...test, fps: "" });
             }}
@@ -192,7 +195,7 @@ export function FpsGeneratorClient() {
           {saved && (
             <>
               <button
-                onClick={() => {
+                data-track="restore_settings" onClick={() => {
                   setGpu(saved.gpu);
                   setCpu(saved.cpu);
                   setMode(saved.mode);
@@ -203,12 +206,12 @@ export function FpsGeneratorClient() {
               >
                 Restore A
               </button>
-              <button aria-pressed={onlyDiff} onClick={() => setOnlyDiff(!onlyDiff)}>
+              <button aria-pressed={onlyDiff} data-track="differences" onClick={() => setOnlyDiff(!onlyDiff)}>
                 Changes only
               </button>
               <p>
-                A · {saved.priority} · {saved.mode} · {saved.targetFps} target · {saved.test.track}{" "}
-                {saved.test.cars} {saved.test.csp} · {saved.test.fps || "—"} FPS
+                A · {saved.priority} · {saved.mode} · {saved.targetFps} target · <span data-clarity-mask="true">{saved.test.track}</span>{" "}
+                {saved.test.cars} <span data-clarity-mask="true">{saved.test.csp}</span> · {saved.test.fps || "—"} FPS
               </p>
               <p>
                 B · {priority} · {mode} · {targetFps} target · {test.fps || "—"} FPS
@@ -254,7 +257,7 @@ export function FpsGeneratorClient() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleCopy}
+            data-track="copy_preset" onClick={handleCopy}
             className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
             style={{ backgroundColor: "var(--ap-accent)" }}
           >
@@ -263,7 +266,7 @@ export function FpsGeneratorClient() {
           </button>
           <button
             type="button"
-            onClick={handleReset}
+            data-skip-track onClick={handleReset}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
             style={{
               borderColor: "var(--ap-border)",
@@ -295,7 +298,7 @@ export function FpsGeneratorClient() {
                 <button
                   key={opt.id}
                   type="button"
-                  onClick={() => setGpu(opt.id)}
+                  data-track="gpu" onClick={() => setGpu(opt.id)}
                   className="rounded-xl border px-3 py-2 text-left text-xs transition"
                   style={{
                     borderColor: active ? "var(--ap-accent)" : "var(--ap-border)",
@@ -328,7 +331,7 @@ export function FpsGeneratorClient() {
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => setCpu(opt.id)}
+                    data-track="cpu" onClick={() => setCpu(opt.id)}
                     className="rounded-xl border px-3 py-2 text-left text-xs transition"
                     style={{
                       borderColor: active ? "var(--ap-accent)" : "var(--ap-border)",
@@ -359,7 +362,7 @@ export function FpsGeneratorClient() {
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => setMode(opt.id)}
+                    data-track="mode" onClick={() => setMode(opt.id)}
                     className="rounded-xl border px-3 py-2 text-left text-xs transition"
                     style={{
                       borderColor: active ? "var(--ap-accent)" : "var(--ap-border)",
@@ -390,7 +393,7 @@ export function FpsGeneratorClient() {
                   <button
                     key={fps}
                     type="button"
-                    onClick={() => setTargetFps(fps)}
+                    data-track="target_fps" onClick={() => setTargetFps(fps)}
                     className="rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition"
                     style={{
                       borderColor: active ? "var(--ap-accent)" : "var(--ap-border)",

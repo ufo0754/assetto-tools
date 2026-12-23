@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/$/, "");
   return [
-    { url: `${base}/`, lastModified: "2026-12-21", changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/`, lastModified: "2026-12-23", changeFrequency: "daily", priority: 1.0 },
     { url: `${base}/crash-troubleshooter`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/csp-fps-settings`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/no-hesi-shutoko-fps`, lastModified: "2026-12-21", changeFrequency: "weekly", priority: 0.95 },

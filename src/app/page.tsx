@@ -94,7 +94,7 @@ export default function HomePage() {
       <section className="mission">
         <strong>Pit wall</strong>
         <h1>Assetto Corsa CSP &amp; Pure FPS Optimizer</h1>
-        <p>Tune a starting preset and log your own FPS.</p>
+        <p>Get graphics settings for your PC and compare your FPS before and after.</p>
       </section>
       {/* Quick Action Strip */}
         <div className="flex flex-wrap gap-2.5 pt-1">
